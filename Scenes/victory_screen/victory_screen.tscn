@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://clxvb7r3f4xop"]
+
+[ext_resource type="Script" uid="uid://b0ucsel5y533s" path="res://Scenes/victory_screen/victory_screen.gd" id="1_1iapt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1iapt"]
+bg_color = Color(0, 0, 0, 0.003921569)
+
+[node name="VictoryScreen" type="Control" unique_id=1358121771]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_1iapt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=235723628]
+
+[node name="BGPanel" type="Panel" parent="CanvasLayer" unique_id=648057039]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1iapt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/BGPanel" unique_id=1314928746]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -33.0
+offset_right = 20.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="YouWinLabel" type="Label" parent="CanvasLayer/BGPanel/VBoxContainer" unique_id=723190480]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "YOU WIN!"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/BGPanel/VBoxContainer" unique_id=1955330048]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Score: 100"
+horizontal_alignment = 1
+
+[node name="StarsContainer" type="HBoxContainer" parent="CanvasLayer/BGPanel/VBoxContainer" unique_id=1435650243]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="CanvasLayer/BGPanel/VBoxContainer" unique_id=1935692201]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "PLAY AGAIN"
+
+[connection signal="pressed" from="CanvasLayer/BGPanel/VBoxContainer/PlayAgainButton" to="." method="_on_play_again_button_pressed"]

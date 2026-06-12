@@ -1,0 +1,15 @@
+AudioStreamPlayer
+AudioStreamPlayer2D
+Node
+Button
+HBoxContainer
+Label
+VBoxContainer
+Panel
+CanvasLayer
+Control
+CollisionPolygon2D
+Sprite2D
+Area2D
+TileMapLayer
+AnimationPlayer

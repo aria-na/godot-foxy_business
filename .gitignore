@@ -1,0 +1,7 @@
+# Godot files to ignore
+.import/
+export.cfg
+export_preset.cfg
+*.translation
+.mono/
+.godot/mono/

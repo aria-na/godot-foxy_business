@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ce5w7p0ppqrx0"]
+
+[ext_resource type="Script" uid="uid://cw3ehie52asw4" path="res://Scenes/finish_flag/finish_flag.gd" id="1_etduh"]
+[ext_resource type="Texture2D" uid="uid://dkg80776xbglr" path="res://Assets/finish.png" id="1_ny007"]
+
+[node name="FinishFlag" type="Area2D" unique_id=719030267]
+script = ExtResource("1_etduh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=867708303]
+texture = ExtResource("1_ny007")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=863730475]
+polygon = PackedVector2Array(-45, -158, -55, -153, -54, -144, -51, -136, -53, -125, -51, 127, -69, 142, -69, 152, -20, 153, -20, 143, -36, 127, -37, -36, -13, -57, 15, -55, 15, -44, 35, -32, 56, -34, 92, -40, 90, -64, 100, -90, 101, -116, 73, -104, 47, -104, 39, -117, 32, -128, 18, -130, -11, -133, -26, -126, -37, -131, -41, -136, -37, -148)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

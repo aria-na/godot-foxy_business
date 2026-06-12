@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cpemg3habsvff"]
+
+[ext_resource type="Texture2D" uid="uid://cfkcuu1pbiuxj" path="res://Assets/enemies/snail/snail.png" id="1_2xrrb"]
+[ext_resource type="Script" uid="uid://cpnnfpf7mtb1m" path="res://Scenes/snail/snail.gd" id="1_8bhm2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bhm2"]
+size = Vector2(32, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndqxq"]
+size = Vector2(41, 25)
+
+[node name="snail" type="CharacterBody2D" unique_id=406224733]
+script = ExtResource("1_8bhm2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1997526306]
+texture = ExtResource("1_2xrrb")
+hframes = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=54806657]
+visible = false
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_8bhm2")
+
+[node name="LedgeCheck" type="RayCast2D" parent="." unique_id=631208563]
+position = Vector2(-16, 1)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1034160632]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2012983047]
+position = Vector2(3.5, -0.5)
+shape = SubResource("RectangleShape2D_ndqxq")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

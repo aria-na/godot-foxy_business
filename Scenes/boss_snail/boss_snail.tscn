@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://cdwyhnky284ng"]
+
+[ext_resource type="Texture2D" uid="uid://cfkcuu1pbiuxj" path="res://Assets/enemies/snail/snail.png" id="1_0imhb"]
+[ext_resource type="Script" uid="uid://bcj7nxhl1mgcg" path="res://Scenes/boss_snail/boss_snail.gd" id="1_svimt"]
+[ext_resource type="AudioStream" uid="uid://bsek545yp34o7" path="res://Assets/sound/impact.wav" id="3_p0jkh"]
+[ext_resource type="AudioStream" uid="uid://d2fmy0f1ic2vh" path="res://Assets/sound/laser.wav" id="4_gynpo"]
+[ext_resource type="AudioStream" uid="uid://u56ouitahhfw" path="res://Assets/sound/damage.wav" id="5_vv80k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svimt"]
+size = Vector2(25, 0.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7js4"]
+size = Vector2(10, 265)
+
+[sub_resource type="Animation" id="Animation_svimt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qhw4y"]
+resource_name = "hurt"
+length = 0.2
+step = 5.0
+
+[sub_resource type="Animation" id="Animation_e7js4"]
+resource_name = "slither"
+length = 0.8
+loop_mode = 1
+step = 0.33
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qhw4y"]
+_data = {
+&"RESET": SubResource("Animation_svimt"),
+&"hurt": SubResource("Animation_qhw4y"),
+&"slither": SubResource("Animation_e7js4")
+}
+
+[node name="BossSnail" type="CharacterBody2D" unique_id=443158988]
+script = ExtResource("1_svimt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1259977150]
+scale = Vector2(2, 2)
+texture = ExtResource("1_0imhb")
+hframes = 10
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=273603181]
+position = Vector2(1, 2)
+polygon = PackedVector2Array(-25, -5, -29, -5, -30, -3, -30, -1, -28, 1, -28, 7, -30, 9, -30, 17, -26, 21, 36, 21, 36, 19, 32, 15, 28, 15, 28, 13, 30, 11, 30, 9, 32, 8, 32, -9, 30, -11, 30, -13, 25, -19, 22, -19, 20, -21, 4, -21, 2, -19, -1, -19, -6, -13, -6, -10, -8, -9, -8, -3, -10, -1, -10, 3, -10, 6, -11, 7, -13, 9, -15, 7, -16, 1, -14, -1, -14, -3, -16, -5, -20, -5, -22, -3)
+
+[node name="ShellWeakPoint" type="Area2D" parent="." unique_id=1124285717]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShellWeakPoint" unique_id=664451034]
+position = Vector2(13.5, -19.0625)
+shape = SubResource("RectangleShape2D_svimt")
+
+[node name="ShootPoint" type="Marker2D" parent="." unique_id=939914716]
+position = Vector2(-30, 13)
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1169958319]
+wait_time = 1.5
+
+[node name="BossCountdown" type="Timer" parent="." unique_id=1966313602]
+wait_time = 30.0
+one_shot = true
+
+[node name="ActivationZone" type="Area2D" parent="." unique_id=441361298]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActivationZone" unique_id=1853138927]
+position = Vector2(-246, -98)
+shape = SubResource("RectangleShape2D_e7js4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=980389850]
+libraries/ = SubResource("AnimationLibrary_qhw4y")
+autoplay = &"slither"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=284646958]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1745208340]
+offset_left = 2.0
+offset_top = 35.0
+offset_right = 74.0
+offset_bottom = 85.0
+
+[node name="BossHealthLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1525518013]
+layout_mode = 2
+text = "Boss Score: 100"
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=923185843]
+layout_mode = 2
+text = "Timer: 30"
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=439234918]
+stream = ExtResource("3_p0jkh")
+volume_db = 6.537
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=1508855965]
+stream = ExtResource("4_gynpo")
+volume_db = 6.537
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=770309513]
+stream = ExtResource("5_vv80k")
+volume_db = 11.582
+
+[connection signal="body_entered" from="ShellWeakPoint" to="." method="_on_shell_weak_point_body_entered"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="timeout" from="BossCountdown" to="." method="_on_boss_countdown_timeout"]
+[connection signal="body_entered" from="ActivationZone" to="." method="_on_activation_zone_body_entered"]
